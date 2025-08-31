@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app81-return-input-multi</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 48px;
+    }
+    input, button {
+      padding: 10px 12px;
+      font-size: 16px;
+      margin: 6px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>app81-return-input-multi ✍️🎯</h1>
+  <p>入力欄2つの値を結合して表示します</p>
+
+  <input id="nameInput" type="text" placeholder="名前を入力" />
+  <input id="hobbyInput" type="text" placeholder="趣味を入力" />
+  <button id="btn">実行</button>
+  <p id="result">👉 結果がここに出ます</p>
+
+  <script>
+    // ==================================================
+    // app81-return-input-multi / script
+    // 目的：入力欄2つの値を受け取り、結合して表示する
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    // TODO: 名前欄, 趣味欄, ボタン, 結果表示を参照する
+    const nameInputEl = document.getElementById('nameInput');
+    const hobbyInputEl = document.getElementById('hobbyInput');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義 ---------------------------*/
+    // TODO: 引数を2つ受け取り、フォーマット済みの文字列を返す
+    // 例: "◯◯さんの趣味は△△です"
+    const combineFunc = (defineNameValue, defineHobbyValue) => {
+      return `${defineNameValue}さんの趣味は${defineHobbyValue}です`;
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    // TODO: 入力欄2つの値を取得
+    // TODO: 関数に渡して戻り値を受け取り
+    // TODO: 結果表示に反映する
+    const mainFunc = () => {
+      const nameInputValue = nameInputEl.value;
+      const hobbyInputValue = hobbyInputEl.value;
+      const executionValue = combineFunc(nameInputValue, hobbyInputValue);
+      resultEl.textContent = executionValue;
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたらメイン処理を実行する
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
